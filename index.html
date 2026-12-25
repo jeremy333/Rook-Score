@@ -54,6 +54,8 @@ td.set{color:var(--red);font-weight:700}
 .empty{color:var(--mute);text-align:center;padding:8px}
 .sm{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;font-weight:600;color:var(--ink)}
 [hidden]{display:none!important}
+.upd{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;padding:2px 4px}
+.upd div{flex:1}.upd small{display:block;opacity:.85;font-size:13px}
 </style>
 </head>
 <body>
@@ -121,6 +123,8 @@ td.set{color:var(--red);font-weight:700}
       <button class="sm" id="ng" onclick="newGame()">New game</button>
     </div>
   </div>
+
+  <div class="upd"><div><span id="updMsg" role="status">App updates</span><small id="updVer"></small></div><button class="sm" id="updBtn" onclick="updTap()">Check for updates</button></div>
 </div>
 
 <script>
@@ -232,6 +236,25 @@ function draw() {
   $('win').textContent = w; $('win').hidden = !w;
 }
 draw();
+
+/* App updates: compares this page with the one on the site. Scores are kept. */
+var updReady = false;
+function updShow(m, b, off) { $('updMsg').textContent = m; $('updBtn').textContent = b; $('updBtn').disabled = !!off; }
+function updCode(root) { return root.querySelector('script').textContent + root.querySelector('style').textContent; }
+async function updTap() {
+  var force = updReady;
+  updShow(force ? 'Updating…' : 'Checking…', force ? 'Update now' : 'Check for updates', true);
+  try {
+    var r = await fetch(location.pathname, { cache: 'reload' });   // also replaces the phone's saved copy
+    if (!r.ok) throw 0;
+    var html = await r.text();
+    if (force) { location.reload(); return; }
+    updReady = true;
+    var same = updCode(new DOMParser().parseFromString(html, 'text/html')) === updCode(document);
+    updShow(same ? '✓ You have the latest version' : 'A new version is ready', same ? 'Reload anyway' : 'Update now');
+  } catch (e) { updShow("Can't check right now. Are you online?", force ? 'Update now' : 'Check for updates'); }
+}
+$('updVer').textContent = 'This version: ' + new Date(document.lastModified).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 </script>
 </body>
 </html>
