@@ -56,7 +56,8 @@ td.set{color:var(--red);font-weight:700}
 [hidden]{display:none!important}
 .upd{display:flex;align-items:center;gap:12px;color:#fff;font-size:15px;padding:2px 4px}
 .upd div{flex:1}.upd small{display:block;opacity:.85;font-size:13px}
-.apps{color:#fff;font-size:15px;padding:2px 4px;margin:0 0 14px}
+.apps{color:#fff;font-size:15px;padding:6px 14px;margin:0 0 14px;border:1px solid rgba(255,255,255,.35);border-radius:14px}
+.apps[open]{padding-bottom:12px}
 .apps summary{cursor:pointer;font-weight:600;padding:6px 0}
 .apps a{display:block;background:var(--cream);color:var(--ink);text-decoration:none;border-radius:14px;padding:10px 14px;margin-top:8px}
 .apps a b{display:block;color:var(--g);font-size:17px}.apps a span{color:var(--mute);font-size:14px}
@@ -118,6 +119,11 @@ td.set{color:var(--red);font-weight:700}
     <div class="err" id="err"></div>
   </div>
 
+  <details class="apps"><summary>Other apps from jeremy333</summary>
+    <a href="https://jeremy333.github.io/table-games/" target="_blank" rel="noopener"><b>Table Games</b><span>Card and board games across everyone's phones, with computer players. Works offline.</span></a>
+    <a href="https://jeremy333.github.io/Iron_Sharpens/" target="_blank" rel="noopener"><b>Iron Sharpens</b><span>Daily habits with accountability partners.</span></a>
+  </details>
+
   <div class="card">
     <h2>Hands</h2>
     <table><thead><tr><th>#</th><th>Bid</th><th id="th0">Team 1</th><th id="th1">Team 2</th></tr></thead><tbody id="log"></tbody></table>
@@ -127,11 +133,6 @@ td.set{color:var(--red);font-weight:700}
       <button class="sm" id="ng" onclick="newGame()">New game</button>
     </div>
   </div>
-
-  <details class="apps"><summary>Other apps from jeremy333</summary>
-    <a href="https://jeremy333.github.io/table-games/" target="_blank" rel="noopener"><b>Table Games</b><span>Card and board games across everyone's phones, with computer players. Works offline.</span></a>
-    <a href="https://jeremy333.github.io/Iron_Sharpens/" target="_blank" rel="noopener"><b>Iron Sharpens</b><span>Daily habits with accountability partners.</span></a>
-  </details>
 
   <div class="upd"><div><span id="updMsg" role="status">App updates</span><small id="updVer"></small></div><button class="sm" id="updBtn" onclick="updTap()">Check for updates</button></div>
 </div>
